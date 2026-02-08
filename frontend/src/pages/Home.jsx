@@ -36,7 +36,7 @@ const Home = () => {
           <img 
             src="https://customer-assets.emergentagent.com/job_unified-network/artifacts/6wyta6k9_Cexus%20Registry.PNG"
             alt="CEXUS Logo"
-            className="w-64 h-64 md:w-80 md:h-80 object-contain"
+            className="w-64 h-64 md:w-80 md:h-80 object-contain logo-blend"
             data-testid="cexus-logo"
           />
         </motion.div>

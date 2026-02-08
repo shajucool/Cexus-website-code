@@ -156,6 +156,12 @@
   justify-content: center;
 }
 
+/* Blend logo to remove black background */
+.logo-blend {
+  mix-blend-mode: screen;
+  filter: brightness(1.2);
+}
+
 .brand-text {
   letter-spacing: 0.5em;
   font-weight: 400;

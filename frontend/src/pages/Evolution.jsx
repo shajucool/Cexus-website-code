@@ -27,8 +27,13 @@ const Evolution = () => {
 
   return (
     <div data-testid="evolution-page">
-      {/* Beyond reality subtle animation */}
-      <div className="beyond-reality-bg" />
+      {/* Space background with stars */}
+      <div className="space-bg">
+        <div className="stars stars-1"></div>
+        <div className="stars stars-2"></div>
+        <div className="stars stars-3"></div>
+        <div className="nebula-glow"></div>
+      </div>
       
       {/* The Evolution Section */}
       <section className="section" data-testid="evolution-section">

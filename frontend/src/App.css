@@ -311,3 +311,13 @@
   0%, 100% { opacity: 0.3; transform: scale(1); }
   50% { opacity: 0.5; transform: scale(1.1); }
 }
+
+/* Hide external badges */
+[class*="emergent"],
+[id*="emergent"],
+[data-testid*="emergent"],
+iframe[src*="emergent"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}

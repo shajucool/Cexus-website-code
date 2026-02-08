@@ -8,12 +8,102 @@
   justify-content: center;
   position: relative;
   padding: 2rem;
+  overflow: hidden;
 }
 
-/* Logo styling */
-.logo-image {
-  filter: brightness(1.1) contrast(1.1);
-  mix-blend-mode: lighten;
+/* Ambient particles - subtle floating dots */
+.ambient-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-particles::before,
+.ambient-particles::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: float-particle 20s infinite ease-in-out;
+}
+
+.ambient-particles::before {
+  top: 20%;
+  left: 30%;
+  animation-delay: 0s;
+}
+
+.ambient-particles::after {
+  top: 60%;
+  right: 25%;
+  animation-delay: -10s;
+}
+
+@keyframes float-particle {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate(30px, -20px) scale(1.2);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-20px, 30px) scale(0.8);
+    opacity: 0.2;
+  }
+  75% {
+    transform: translate(10px, 10px) scale(1.1);
+    opacity: 0.4;
+  }
+}
+
+/* Evolution hint - subtle radial glow */
+.evolution-hint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(109, 116, 134, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Beyond reality background - subtle ascending lines */
+.beyond-reality-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.beyond-reality-bg::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to top, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+  animation: ascend 8s infinite ease-in-out;
+}
+
+@keyframes ascend {
+  0%, 100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(100%);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-100%);
+  }
+}
+
+/* Logo container */
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Brand text styling */
@@ -80,76 +170,48 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* Project cards */
-.project-card {
-  position: relative;
-  height: 400px;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(10px);
-  transition: all 0.4s ease;
-}
-
-.project-card:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-.project-card-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.4;
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-.project-card:hover .project-card-image {
-  opacity: 0.6;
-  transform: scale(1.05);
-}
-
-.project-card-content {
-  position: absolute;
-  inset: 0;
+/* Personality buttons - clean minimal design */
+.personality-button {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 2rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
-}
-
-.project-card-title {
-  font-size: 1.25rem;
-  letter-spacing: 0.15em;
-  font-weight: 500;
-  margin-bottom: 1.5rem;
-}
-
-.project-card-button {
-  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.05);
+  gap: 0.75rem;
+  padding: 2rem 3rem;
+  min-width: 280px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  text-decoration: none;
   color: white;
-  font-size: 0.75rem;
+}
+
+.personality-button:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2), 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.personality-title {
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.personality-action {
+  display: flex;
+  align-items: center;
+  font-size: 0.7rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  transition: all 0.3s ease;
-  text-decoration: none;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.3s ease;
 }
 
-.project-card-button:hover {
-  background: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+.personality-button:hover .personality-action {
+  color: rgba(255, 255, 255, 0.9);
 }
 
 /* Section spacing */
@@ -168,4 +230,20 @@
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
+}
+
+/* Beyond hint subtle animation */
+.beyond-hint {
+  animation: pulse-subtle 4s ease-in-out infinite;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
 }

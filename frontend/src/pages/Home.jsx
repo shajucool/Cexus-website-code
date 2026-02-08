@@ -13,8 +13,13 @@ const Home = () => {
 
   return (
     <div className="page-wrapper" data-testid="home-page">
-      {/* Subtle ambient particles */}
-      <div className="ambient-particles" />
+      {/* Space background with stars */}
+      <div className="space-bg">
+        <div className="stars stars-1"></div>
+        <div className="stars stars-2"></div>
+        <div className="stars stars-3"></div>
+        <div className="cosmic-dust"></div>
+      </div>
       
       <motion.div
         className="flex flex-col items-center justify-center text-center relative z-10"
@@ -22,57 +27,18 @@ const Home = () => {
         animate="animate"
         transition={{ staggerChildren: 0.2 }}
       >
-        {/* Logo - SVG version for clean rendering */}
+        {/* Logo - User provided image */}
         <motion.div
           variants={fadeInUp}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="logo-container mb-8"
+          className="logo-container mb-12"
         >
-          <svg 
-            viewBox="0 0 200 200" 
-            className="w-48 h-48 md:w-64 md:h-64"
+          <img 
+            src="https://customer-assets.emergentagent.com/job_unified-network/artifacts/6wyta6k9_Cexus%20Registry.PNG"
+            alt="CEXUS Logo"
+            className="w-64 h-64 md:w-80 md:h-80 object-contain"
             data-testid="cexus-logo"
-          >
-            <defs>
-              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#E5E7EB" />
-                <stop offset="100%" stopColor="#9CA3AF" />
-              </linearGradient>
-            </defs>
-            {/* Large C */}
-            <text 
-              x="50" 
-              y="140" 
-              fontSize="160" 
-              fontFamily="Georgia, serif" 
-              fill="url(#logoGradient)"
-              opacity="0.9"
-            >
-              C
-            </text>
-            {/* CEXUS text */}
-            <text 
-              x="95" 
-              y="105" 
-              fontSize="16" 
-              fontFamily="Questrial, sans-serif" 
-              fill="#FFFFFF" 
-              letterSpacing="4"
-            >
-              CEXUS
-            </text>
-            {/* UMBRA text */}
-            <text 
-              x="105" 
-              y="122" 
-              fontSize="10" 
-              fontFamily="Questrial, sans-serif" 
-              fill="#9CA3AF" 
-              letterSpacing="2"
-            >
-              UMBRA
-            </text>
-          </svg>
+          />
         </motion.div>
 
         {/* CTA Button */}

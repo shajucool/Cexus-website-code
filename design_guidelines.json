@@ -1,0 +1,153 @@
+{
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "primary": "Questrial, 'Century Gothic', sans-serif",
+        "secondary": "Questrial, 'Century Gothic', sans-serif"
+      },
+      "scale": {
+        "h1": "text-6xl md:text-8xl font-bold tracking-tighter",
+        "h2": "text-4xl md:text-6xl font-bold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-semibold",
+        "body": "text-base md:text-lg leading-relaxed tracking-wide",
+        "caption": "text-sm tracking-widest uppercase"
+      }
+    },
+    "colors": {
+      "background": {
+        "main": "linear-gradient(180deg, #6D7486 0%, #0D1119 100%)",
+        "fallback": "#0D1119"
+      },
+      "text": {
+        "primary": "#FFFFFF",
+        "secondary": "#E5E7EB",
+        "muted": "rgba(255, 255, 255, 0.7)"
+      },
+      "accent": {
+        "button_gradient": "linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.2) 100%)",
+        "glow": "0 0 20px rgba(255, 255, 255, 0.3)"
+      }
+    },
+    "layout": {
+      "spacing": {
+        "section_padding": "py-24 md:py-32",
+        "container_padding": "px-6 md:px-12"
+      },
+      "grid": {
+        "cards": "grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16"
+      }
+    },
+    "motion": {
+      "fade_in": {
+        "initial": { "opacity": 0, "y": 20 },
+        "animate": { "opacity": 1, "y": 0 },
+        "transition": { "duration": 0.8, "ease": "easeOut" }
+      },
+      "hover": {
+        "scale": 1.05,
+        "transition": { "duration": 0.3 }
+      }
+    }
+  },
+  "assets": {
+    "images": {
+      "logo": "https://customer-assets.emergentagent.com/job_e86ceccd-5e82-4cdc-81be-a8ff7d2f37fc/artifacts/5b5fny42_1.png",
+      "mtl_music_network": "https://images.unsplash.com/photo-1750969185331-e03829f72c7d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGZ1dHVyaXN0aWMlMjBuZXR3b3JrJTIwbm9kZXMlMjBkYXJrJTIwYmx1ZXxlbnwwfHx8fDE3NzA1NTMyNjN8MA&ixlib=rb-4.1.0&q=85",
+      "streetz_indeed": "https://images.unsplash.com/photo-1768404859731-2f440e586041?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwyfHx1cmJhbiUyMHN0cmVldCUyMGN1bHR1cmUlMjBhcnRpc3RpYyUyMGFic3RyYWN0JTIwZGFya3xlbnwwfHx8fDE3NzA1NTMyNjd8MA&ixlib=rb-4.1.0&q=85"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "scroll_indicator": "ChevronDown"
+    }
+  },
+  "components": {
+    "Button": {
+      "styles": "relative overflow-hidden rounded-full px-8 py-4 text-white font-bold tracking-widest transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] border border-white/20 backdrop-blur-sm bg-white/5 hover:bg-white/10",
+      "animation": "Subtle glow on hover"
+    },
+    "ProjectCard": {
+      "styles": "group relative h-[400px] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/20 backdrop-blur-md transition-all hover:border-white/30",
+      "content_layout": "flex flex-col justify-end p-8 h-full bg-gradient-to-t from-black/80 to-transparent"
+    },
+    "ScrollIndicator": {
+      "styles": "absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce text-white/50"
+    }
+  },
+  "pages": {
+    "home": {
+      "route": "/",
+      "sections": [
+        {
+          "name": "Hero",
+          "elements": [
+            "Logo (Centered, Animated)",
+            "Text: 'CEXUS' (Large, Tracking-widest)",
+            "Text: 'UMBRA' (Smaller, underneath CEXUS)",
+            "Button: 'DISCOVER TNW' (Links to /vision)"
+          ]
+        }
+      ]
+    },
+    "vision": {
+      "route": "/vision",
+      "sections": [
+        {
+          "name": "Vision Statement",
+          "elements": [
+            "Title: 'Our Vision'",
+            "Text: Vision statement content",
+            "Scroll Indicator"
+          ]
+        },
+        {
+          "name": "Who Are We",
+          "elements": [
+            "Title: 'Who Are We'",
+            "Text: Infrastructure description"
+          ]
+        },
+        {
+          "name": "Navigation",
+          "elements": [
+            "Button: 'The Evolution' (Links to /evolution)"
+          ]
+        }
+      ]
+    },
+    "evolution": {
+      "route": "/evolution",
+      "sections": [
+        {
+          "name": "Mission",
+          "elements": [
+            "Text: Mission statement about collaboration"
+          ]
+        },
+        {
+          "name": "Join The Movement",
+          "elements": [
+            "Title: 'Join The Movement'",
+            "Grid: 2 Project Cards (MTL MUSIC NETWORK, STREETZ INDEED)"
+          ]
+        }
+      ]
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'framer-motion' and 'lucide-react' immediately.",
+    "2. FONTS: Add the Google Font 'Questrial' to the index.html or import in CSS. This is the closest match to Century Gothic.",
+    "3. GLOBAL STYLES: Apply the linear gradient background '#6D7486 to #0D1119' to the 'body' or a main wrapper div that covers the full viewport height (min-h-screen).",
+    "4. ANIMATION: Use framer-motion for all page transitions and element entries. Every text block and button should fade in and slide up slightly.",
+    "5. LOGO: The provided logo URL might need CSS filtering if it's not perfectly transparent or white. If it's a black logo, use 'filter: invert(1) brightness(2)' to make it white/grey. If it has a background, use 'mix-blend-mode: screen' or a mask.",
+    "6. NAVIGATION: Use 'react-router-dom' for the routes: '/', '/vision', '/evolution'.",
+    "7. DATA-TESTID: Add 'data-testid' to all buttons and links (e.g., 'discover-tnw-btn', 'evolution-btn', 'project-card-mtl').",
+    "8. AESTHETIC: Keep it EXTREMELY minimal. Lots of negative space. No clutter. The 'infrastructure' vibe comes from the clean lines and the network-like abstract images in the cards."
+  ],
+  "universal_guidelines": [
+    "Do not use generic centered layouts without intention.",
+    "Create depth through layered design elements.",
+    "Use glass-morphism effects with backdrop filters.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable."
+  ]
+}

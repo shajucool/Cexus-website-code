@@ -2,10 +2,12 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { useRef } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 const Vision = () => {
   const navigate = useNavigate();
   const whoWeAreRef = useRef(null);
+  const { t } = useLanguage();
 
   const fadeInUp = {
     initial: { opacity: 0, y: 30 },
@@ -18,10 +20,13 @@ const Vision = () => {
 
   return (
     <div data-testid="vision-page">
+      {/* Subtle evolution hint */}
+      <div className="evolution-hint" />
+      
       {/* Our Vision Section */}
       <section className="section" data-testid="vision-section">
         <motion.div
-          className="text-center"
+          className="text-center relative z-10"
           initial="initial"
           animate="animate"
           transition={{ staggerChildren: 0.2 }}
@@ -32,7 +37,7 @@ const Vision = () => {
             transition={{ duration: 0.8, ease: 'easeOut' }}
             data-testid="vision-title"
           >
-            Our Vision
+            {t('ourVision')}
           </motion.h2>
 
           <motion.p
@@ -41,8 +46,7 @@ const Vision = () => {
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
             data-testid="vision-statement"
           >
-            A unified, resilient network where individuals and communities evolve
-            through contribution, alignment, and shared infrastructure.
+            {t('visionStatement')}
           </motion.p>
         </motion.div>
 
@@ -62,7 +66,7 @@ const Vision = () => {
       {/* Who Are We Section */}
       <section className="section" ref={whoWeAreRef} data-testid="who-we-are-section">
         <motion.div
-          className="text-center"
+          className="text-center relative z-10"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
@@ -72,7 +76,7 @@ const Vision = () => {
             className="section-title text-white mb-12"
             data-testid="who-we-are-title"
           >
-            Who Are We
+            {t('whoAreWe')}
           </motion.h2>
 
           <motion.p
@@ -83,9 +87,7 @@ const Vision = () => {
             viewport={{ once: true }}
             data-testid="who-we-are-text"
           >
-            CEXUS is an independent infrastructure system that powers platforms
-            and communities by connecting people, skills, and ideas into a
-            structured network.
+            {t('whoAreWeText')}
           </motion.p>
 
           {/* The Evolution Button */}
@@ -100,7 +102,7 @@ const Vision = () => {
             whileTap={{ scale: 0.98 }}
             data-testid="evolution-btn"
           >
-            The Evolution
+            {t('theEvolution')}
           </motion.button>
         </motion.div>
       </section>

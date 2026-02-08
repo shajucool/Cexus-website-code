@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const Evolution = () => {
+  const { t } = useLanguage();
+  
   const fadeInUp = {
     initial: { opacity: 0, y: 30 },
     animate: { opacity: 1, y: 0 },
@@ -10,47 +13,55 @@ const Evolution = () => {
   const projects = [
     {
       id: 'mtl',
-      title: 'MTL MUSIC NETWORK',
-      buttonText: 'Enter Network',
+      titleKey: 'mtlNetwork',
+      buttonKey: 'enterNetwork',
       link: 'https://mtlmusicnetwork.com',
-      image: 'https://images.unsplash.com/photo-1750969185331-e03829f72c7d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGZ1dHVyaXN0aWMlMjBuZXR3b3JrJTIwbm9kZXMlMjBkYXJrJTIwYmx1ZXxlbnwwfHx8fDE3NzA1NTMyNjN8MA&ixlib=rb-4.1.0&q=85',
     },
     {
       id: 'streetz',
-      title: 'STREETZ INDEED',
-      buttonText: 'Explore Platform',
+      titleKey: 'streetzIndeed',
+      buttonKey: 'explorePlatform',
       link: 'https://streetzindeed.com',
-      image: 'https://images.unsplash.com/photo-1768404859731-2f440e586041?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwyfHx1cmJhbiUyMHN0cmVldCUyMGN1bHR1cmUlMjBhcnRpc3RpYyUyMGFic3RyYWN0JTIwZGFya3xlbnwwfHx8fDE3NzA1NTMyNjd8MA&ixlib=rb-4.1.0&q=85',
     },
   ];
 
   return (
     <div data-testid="evolution-page">
+      {/* Beyond reality subtle animation */}
+      <div className="beyond-reality-bg" />
+      
       {/* The Evolution Section */}
       <section className="section" data-testid="evolution-section">
         <motion.div
-          className="text-center content-container"
+          className="text-center content-container relative z-10"
           initial="initial"
           animate="animate"
           transition={{ staggerChildren: 0.2 }}
         >
+          {/* Subtle "beyond" hint */}
+          <motion.div
+            className="beyond-hint mb-8"
+            variants={fadeInUp}
+            transition={{ duration: 1, ease: 'easeOut' }}
+          >
+            <Sparkles className="w-5 h-5 text-white/30 mx-auto" />
+          </motion.div>
+          
           <motion.p
             className="vision-text text-lg md:text-xl text-gray-200 mx-auto px-4"
             variants={fadeInUp}
             transition={{ duration: 0.8, ease: 'easeOut' }}
             data-testid="evolution-text"
           >
-            To enable collaboration and opportunity beyond traditional systems by
-            providing the framework that allows independent ecosystems to grow and
-            function.
+            {t('evolutionText')}
           </motion.p>
         </motion.div>
       </section>
 
-      {/* Join The Movement Section */}
-      <section className="section pt-0" data-testid="join-movement-section">
+      {/* Discover Cexus Personalities Section */}
+      <section className="section pt-0" data-testid="personalities-section">
         <motion.div
-          className="text-center content-container"
+          className="text-center content-container relative z-10"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
@@ -58,47 +69,47 @@ const Evolution = () => {
         >
           <motion.h2
             className="section-title text-white mb-16"
-            data-testid="join-movement-title"
+            data-testid="personalities-title"
           >
-            Join The Movement
+            {t('discoverPersonalities')}
           </motion.h2>
 
-          {/* Project Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 px-4">
+          {/* Personality Buttons - Clean minimal layout */}
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 px-4">
             {projects.map((project, index) => (
-              <motion.div
+              <motion.a
                 key={project.id}
-                className="project-card"
-                initial={{ opacity: 0, y: 50 }}
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="personality-button group"
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: 'easeOut', delay: index * 0.2 }}
+                transition={{ duration: 0.6, ease: 'easeOut', delay: index * 0.15 }}
                 viewport={{ once: true }}
-                whileHover={{ y: -10 }}
-                data-testid={`project-card-${project.id}`}
+                whileHover={{ scale: 1.03, y: -3 }}
+                whileTap={{ scale: 0.98 }}
+                data-testid={`personality-btn-${project.id}`}
               >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="project-card-image"
-                />
-                <div className="project-card-content">
-                  <h3 className="project-card-title" data-testid={`project-title-${project.id}`}>
-                    {project.title}
-                  </h3>
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-card-button w-fit"
-                    data-testid={`project-btn-${project.id}`}
-                  >
-                    {project.buttonText}
-                    <ArrowRight size={16} />
-                  </a>
-                </div>
-              </motion.div>
+                <span className="personality-title">{t(project.titleKey)}</span>
+                <span className="personality-action">
+                  {t(project.buttonKey)}
+                  <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+                </span>
+              </motion.a>
             ))}
           </div>
+          
+          {/* Subtle revolution hint */}
+          <motion.p
+            className="text-white/20 text-xs tracking-[0.3em] uppercase mt-20"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.8, duration: 1 }}
+            viewport={{ once: true }}
+          >
+            {t('beyondReality')}
+          </motion.p>
         </motion.div>
       </section>
     </div>
